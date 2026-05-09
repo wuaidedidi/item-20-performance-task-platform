@@ -80,6 +80,11 @@ def on_startup() -> None:
 
 @app.get("/")
 def root():
+    index_file = frontend_dist / "index.html"
+    if index_file.exists():
+        from fastapi.responses import FileResponse
+
+        return FileResponse(index_file)
     return api_response("绩效驱动任务协作平台运行中")
 
 
